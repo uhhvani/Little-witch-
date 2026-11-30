@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Witch Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--ink:#ffe9f2;--pk:#ffa3cd;--gold:#ffd27a;--dk:#3a0f2e;--card:#5a2150}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;height:100%;color:var(--ink);font:17px/1.4 'IM Fell English',Georgia,serif;background:radial-gradient(1.5px 1.5px at 12% 18%,#fffa,#0000),radial-gradient(1.5px 1.5px at 78% 9%,#fffa,#0000),radial-gradient(1px 1px at 44% 30%,#fff9,#0000),radial-gradient(1.5px 1.5px at 90% 40%,#fff9,#0000),radial-gradient(1px 1px at 25% 55%,#fff9,#0000),radial-gradient(ellipse at 50% 110%,#ff6fae88,#0000 60%),linear-gradient(#2a0d30,#5e1f55 60%,#8a2f5e);background-attachment:fixed}
+button{font:inherit;cursor:pointer;color:inherit}
+#app{max-width:480px;margin:0 auto;height:100%}
+.scr{display:none;height:100%;overflow-y:auto;flex-direction:column;position:relative}
+.scr.on{display:flex}
+.tile b,.add,.chip,.top,.stitle{font-family:Cinzel,Georgia,serif}
+.st{position:absolute;animation:tw 3s infinite}
+@keyframes tw{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.st{animation:none}}
+.moon{position:absolute;right:16px;top:14px;width:44px;filter:drop-shadow(0 0 10px #ffc2de)}
+.sign{position:relative;display:block;margin:44px auto 8px;width:min(86%,360px);padding:18px 10px;text-align:center;background:linear-gradient(#a24a73,#6a2347);border:3px solid var(--dk);border-radius:10px;box-shadow:inset 0 0 0 3px #ffa3cd66,0 10px 24px #000a;font:800 23px Cinzel,serif;color:#ffe3f0;cursor:text}
+.sign::before,.sign::after{content:"";position:absolute;top:-34px;width:3px;height:34px;background:#f3b6d0}
+.sign::before{left:22%}.sign::after{right:22%}
+.sign input{font:inherit;color:inherit;background:transparent;border:0;border-bottom:2px dashed #ffa3cdaa;text-align:center;outline:0;padding:0;width:5ch}
+.hint{text-align:center;font-style:italic;margin:0 0 10px;color:#ffd0e4}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px 16px 100px}
+.tile{background:linear-gradient(160deg,#ff82ba,#8a2f6e);border:3px solid var(--dk);border-radius:14px;box-shadow:inset 0 0 0 2px #ffe3f066,0 6px 14px #0008;padding:8px 6px 10px;display:flex;flex-direction:column;align-items:center}
+.tile svg{height:104px}
+.tile b{color:#fff;font-size:16px;margin-top:4px}
+.tile:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
+.arr{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;border:3px solid var(--dk);background:linear-gradient(#ffb8da,#e0407f);box-shadow:0 0 18px #ff7fb7aa,0 4px 10px #000a;display:grid;place-items:center;z-index:5}
+.arr.r{right:max(14px,calc(50vw - 226px))}.arr.l{left:max(14px,calc(50vw - 226px))}
+.arr svg{width:28px}
+.top{display:flex;align-items:center;gap:10px;padding:12px 14px 0;color:var(--pk);font-size:19px;font-weight:800}
+.back{width:40px;height:40px;border-radius:50%;border:2px solid var(--pk);background:var(--card);display:grid;place-items:center}
+.back svg{width:20px}
+.stage{margin:10px 14px 4px;border-radius:16px;border:3px solid var(--dk);box-shadow:inset 0 0 0 2px #ffa3cd66,0 8px 20px #000a;background:radial-gradient(circle at 50% 48%,#ff9ccc77,#7a2459 60%,#2b0f2e);height:37%;min-height:200px;flex:none;display:flex;justify-content:center;padding:6px}
+.stage svg{height:100%;max-width:100%}
+.opts{flex:1;overflow-y:auto;padding:0 14px 8px;min-height:90px}
+h4{margin:14px 0 6px;font:600 13px Cinzel,serif;color:var(--pk)}
+.row{display:flex;flex-wrap:wrap;gap:7px}
+.chip{background:var(--card);border:2px solid #a8508a;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center}
+.chip.on{background:#ff8fc1;color:var(--dk);border-color:#fff8;box-shadow:0 0 10px #ff8fc1aa}
+.chip i{width:12px;height:12px;border-radius:50%;margin-right:6px;border:1px solid #fff8}
+.ci{width:16px;height:16px;margin-right:6px;flex:none}
+.chip.sp{flex-direction:column;border-radius:14px;padding:6px 8px;min-width:62px}
+.th{width:26px;height:36px;margin-bottom:2px}
+.sw{width:36px;height:36px;border-radius:50%;border:3px solid #fff4;display:inline-block;cursor:pointer}
+.sw.on{border-color:#fff;box-shadow:0 0 0 3px #ff8fc1,0 0 14px #fff8}
+textarea{width:100%;height:92px;border-radius:10px;border:2px solid #a8508a;background:#2b0f2e;color:var(--ink);font:italic 17px 'IM Fell English',Georgia,serif;padding:8px;resize:none}
+.add{margin:6px 14px 14px;padding:13px;border-radius:12px;border:2px solid var(--dk);background:linear-gradient(#ffb8da,#e0407f);font-size:16px;font-weight:800;color:var(--dk);box-shadow:0 4px 12px #000a;flex:none}
+.stitle{text-align:center;font-size:21px;font-weight:800;color:var(--pk);margin:18px 12px 4px}
+.case{margin:8px 14px 100px;padding:8px 10px 0;background:#2a0f22;border:7px solid #9a5570;border-radius:6px;box-shadow:inset 0 0 40px #000c,0 8px 24px #000a}
+.shr{display:flex;gap:4px;align-items:flex-end;min-height:132px;padding:6px 2px 0}
+.it{flex:1;max-width:33.3%;filter:drop-shadow(0 0 8px #ff8fc144)}
+.it svg{width:100%;display:block}
+.plank{height:12px;background:linear-gradient(#d68aa6,#7a3a54);margin:0 -10px 12px;box-shadow:0 5px 8px #000a}
+.empty{text-align:center;font-style:italic;color:#ffd0e4;margin:-80px 20px 90px;position:relative}
+.toast{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:#ff8fc1;color:var(--dk);font:700 14px Cinzel,serif;padding:10px 16px;border-radius:999px;box-shadow:0 6px 18px #000a;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9;white-space:nowrap}
+.toast.on{opacity:1}
+</style></head><body>
+<main id="app">
+<section class="scr on" id="menu">
+<svg class="moon" viewBox="0 0 40 40"><path d="M28 6a16 16 0 1 0 8 26A14 14 0 0 1 28 6z" fill="#ffe0ee"/></svg>
+<label class="sign"><input id="nameIn" value="Your" maxlength="12" aria-label="Shop name"> Witch Shop</label>
+<p class="hint">Tap the sign to name your shop.<br>What will you make today?</p>
+<div class="tiles" id="tiles"></div>
+<button class="arr r" id="toShelf" aria-label="Open your shelf"><svg viewBox="0 0 24 24" fill="none" stroke="#3a0f2e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+</section>
+<section class="scr" id="make">
+<div class="top"><button class="back" id="toMenu" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="#ffa3cd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><span id="mt"></span></div>
+<div class="stage" id="stage"></div>
+<div class="opts" id="opts"></div>
+<button class="add" id="add">Add to my shelf</button>
+</section>
+<section class="scr" id="shelf">
+<div class="stitle" id="stitle"></div>
+<div class="case" id="case"></div>
+<button class="arr l" id="toMenu2" aria-label="Back to the shop"><svg viewBox="0 0 24 24" fill="none" stroke="#3a0f2e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+let U=0;
+const rgb=h=>{let n=parseInt(h.slice(1),16);return[n>>16,n>>8&255,n&255]};
+const hex=a=>'#'+a.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+const sh=(h,a)=>hex(rgb(h).map(c=>a<0?c*(1+a):c+(255-c)*a));
+const lum=h=>{let[r,g,b]=rgb(h);return(r*.3+g*.59+b*.11)/255};
+const IC={
+heart:c=>`<path d="M12 21C4 15 2 10 4.5 6.5 7 4 10.5 5 12 8c1.5-3 5-4 7.5-1.5C22 10 20 15 12 21z" fill="${c}"/>`,
+dagger:c=>`<path d="M12 1l3.5 13h-7zM6 14h12v2.5H6zM10.8 16.5h2.4V23h-2.4z" fill="${c}"/>`,
+eye:c=>`<path d="M1 12C5 5 19 5 23 12 19 19 5 19 1 12z" fill="${c}"/><circle cx="12" cy="12" r="4.2" fill="#2a0d30"/><circle cx="13.4" cy="10.8" r="1.4" fill="#fff"/>`,
+bolt:c=>`<path d="M14 1L4 14h6l-1 9 11-14h-6z" fill="${c}"/>`,
+flame:c=>`<path d="M12 1c1 5 7 7 7 14a7 7 0 0 1-14 0c0-3 2-5 3-8 1.5 2 2.5 2 4-6z" fill="${c}"/>`,
+moon:c=>`<path d="M16 2a10 10 0 1 0 6 17A9 9 0 0 1 16 2z" fill="${c}"/>`,
+clover:c=>`<g fill="${c}"><circle cx="8" cy="8" r="5"/><circle cx="16" cy="8" r="5"/><circle cx="8" cy="15" r="5"/><circle cx="16" cy="15" r="5"/></g><path d="M12 14q0 6 4 9" stroke="${c}" stroke-width="2" fill="none"/>`,
+star:c=>`<path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="${c}"/>`,
+scroll:c=>`<rect x="5" y="2" width="14" height="20" rx="2.5" fill="${c}"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#2a0d30" stroke-opacity=".6" stroke-width="1.6"/>`,
+flask:c=>`<path d="M9 2h6v6l5 11a2.5 2.5 0 0 1-2.3 3.5H6.3A2.5 2.5 0 0 1 4 19l5-11z" fill="${c}"/>`,
+key:c=>`<circle cx="7.5" cy="12" r="4.5" fill="none" stroke="${c}" stroke-width="3"/><path d="M12 12h11M19 12v5M16 12v4" stroke="${c}" stroke-width="2.6" fill="none"/>`,
+leaf:c=>`<path d="M3 21C3 9 10 3 22 3 22 15 15 21 3 21z" fill="${c}"/><path d="M4 20L15 9" stroke="#2a0d30" stroke-opacity=".4" stroke-width="1.5"/>`,
+mush:c=>`<path d="M2 13a10 10 0 0 1 20 0z" fill="${c}"/><rect x="9" y="13" width="6" height="9" rx="2" fill="#ffe9f2"/><circle cx="8" cy="9" r="1.7" fill="#fff"/><circle cx="14.5" cy="7" r="1.4" fill="#fff"/>`,
+rose:c=>`<circle cx="12" cy="12" r="10" fill="${c}"/><path d="M12 6.5a5.5 5.5 0 1 1-5.5 5.5M12 9.5a2.5 2.5 0 1 1-2.5 2.5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.6"/>`,
+crystal:c=>`<path d="M12 1l7 7-7 15L5 8z" fill="${c}"/><path d="M5 8h14M9 8l3-7 3 7-3 15z" stroke="#fff" stroke-opacity=".55" fill="none"/>`,
+berry:c=>`<g fill="${c}"><circle cx="7.5" cy="15.5" r="5"/><circle cx="16.5" cy="15.5" r="5"/><circle cx="12" cy="7.5" r="5"/></g>`,
+flower:c=>`<g fill="${c}"><circle cx="12" cy="5.5" r="4.6"/><circle cx="18.4" cy="10.2" r="4.6"/><circle cx="16" cy="18" r="4.6"/><circle cx="8" cy="18" r="4.6"/><circle cx="5.6" cy="10.2" r="4.6"/></g><circle cx="12" cy="12" r="3.2" fill="#ffd27a"/>`};
+const ico=(n,x,y,s,c)=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/24})">${IC[n](c)}</g>`;
+const ci=(n,c)=>`<svg class="ci" viewBox="0 0 24 24">${IC[n](c)}</svg>`;
+const SW=['#e53935','#fb8c00','#fdd835','#43a047','#00acc1','#1e88e5','#5e35b1','#8e24aa','#d81b60','#ffffff'];
+const POTC=['#c8693a','#2b2233',...SW];
+const PURP={love:['Love','heart','Love'],hate:['Hate','dagger','Hate'],visions:['Hallucination','eye','Visions'],anger:['Anger','bolt','Anger'],fire:['Fire','flame','Fire'],calm:['Calm','moon','Calm'],luck:['Luck','clover','Luck']};
+const BKT={spells:['Spells','star'],love:['Love','heart'],history:['History','scroll'],dreams:['Dreams','moon'],potions:['Potions','flask'],secrets:['Secrets','key'],nature:['Nature','leaf']};
+const PLP={love:['Love','heart'],hate:['Hate','dagger'],anger:['Anger','bolt'],calm:['Calm','moon'],none:['Nothing','']};
+const pO=o=>Object.keys(o).map(v=>({v,l:o[v][0],i:o[v][1]}));
+const O=a=>a.map(x=>({v:x[0],l:x[1],c:x[2],i:x[3]}));
+const ING=O([['mush','Mushroom','#ff5a5f','mush'],['rose','Rose','#ff4d94','rose'],['herb','Herb','#4cd16b','leaf'],['moon','Moon dust','#6aa8ff','moon'],['star','Stardust','#ffe066','star'],['ember','Ember','#ff9b3d','flame'],['gem','Crystal','#2fd6e0','crystal'],['eye','Eye','#c58bff','eye'],['berry','Berry','#b5179e','berry'],['spark','Spark','#fff27a','bolt']]);
+const WOOD=[['Oak','#8b5a2b'],['Willow','#b08a5a'],['Ebony','#3b2416'],['Cherry','#7a3b22'],['Birch','#c9a77a'],['Walnut','#5a3a22']];
+const BOT={
+round:['M85 48h30v47a70 70 0 1 1-30 0z',28,84,32,72],
+tall:['M88 40h24v30q40 20 40 70v70q0 20-20 20h-64q-20 0-20-20v-70q0-50 40-70z',20,84,32,72],
+flask:['M88 40h24v60l55 110q8 20-12 20h-110q-20 0-12-20l55-110z',20,84,32,76],
+heart:['M88 40h24v62C125 95 160 95 170 120C185 160 150 200 100 235C50 200 15 160 30 120C40 95 75 95 88 102z',20,84,32,72],
+square:['M88 40h24v30h30q18 0 18 18v110q0 18-18 18h-84q-18 0-18-18v-110q0-18 18-18h30z',20,84,32,70],
+teardrop:['M88 40h24v30C112 100 160 130 160 178a60 60 0 0 1-120 0C40 130 88 100 88 70z',20,84,32,64],
+diamond:['M88 40h24v30l52 70-64 98-64-98 52-70z',20,84,32,74],
+vial:['M76 40h48v10h-8v164q0 24-16 24t-16-24V50h-8z',26,78,44,90],
+gourd:['M88 40h24v30c0 15 25 20 25 45 0 12-8 18-8 25 0 8 30 15 30 50 0 25-25 40-59 40s-59-15-59-40c0-35 30-42 30-50 0-7-8-13-8-25 0-25 25-30 25-45z',20,84,32,70],
+jar:['M70 50h60v14h14q16 0 16 16v120q0 28-26 28h-68q-26 0-26-28V80q0-16 16-16h14z',34,66,68,52]};
+const BL={round:'Round',tall:'Tall',flask:'Flask',heart:'Heart',square:'Square',teardrop:'Teardrop',diamond:'Diamond',vial:'Vial',gourd:'Gourd',jar:'Jar'};
+const SPOT=[[78,186],[122,186],[100,205],[100,170],[70,168],[130,168]];
+const shadow='<ellipse cx="100" cy="242" rx="70" ry="8" fill="#0007"/>';
+const R={};
+R.potion=s=>{let id='p'+(++U),[d,ck,kx,kw,hx]=BOT[s.b],ig=s.i.map(v=>ING.find(x=>x.v==v)),c=s.c||(ig.length?hex([0,1,2].map(j=>ig.reduce((a,x)=>a+rgb(x.c)[j],0)/ig.length)):'#d8409a'),top=(s.b=='round'||s.b=='jar'?150:160)-ig.length*7,P=PURP[s.p];
+return `<svg viewBox="0 0 200 260"><defs><clipPath id="${id}c"><path d="${d}"/></clipPath><linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="${sh(c,.45)}"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${sh(c,-.4)}"/></linearGradient></defs>${shadow}<path d="${d}" fill="#ffe0f026"/>
+<g clip-path="url(#${id}c)"><path d="M0 ${top}q25-9 50 0t50 0t50 0t50 0V260H0z" fill="url(#${id}g)"/>
+<g fill="none" stroke="#fff" stroke-opacity=".6"><circle cx="84" cy="200" r="4"/><circle cx="118" cy="178" r="3"/><circle cx="104" cy="214" r="5"/><circle cx="132" cy="205" r="3"/></g>
+${ig.map((x,j)=>ico(x.i,SPOT[j][0],SPOT[j][1]-8,22,x.c)).join('')}</g>
+<path d="${d}" fill="none" stroke="#fff0f8" stroke-opacity=".75" stroke-width="3"/><path d="M${hx} 172q-3 20 2 34" stroke="#fff" stroke-opacity=".5" stroke-width="5" fill="none" stroke-linecap="round"/>
+<rect x="${kx}" y="${ck}" width="${kw}" height="26" rx="5" fill="#c58a6a" stroke="#6a3a2a" stroke-width="2"/><path d="M${kx+6} ${ck+6}v14M${kx+kw/2} ${ck+6}v14M${kx+kw-6} ${ck+6}v14" stroke="#6a3a2a" stroke-opacity=".5"/>
+<g transform="translate(112 ${ck+38}) rotate(10)"><path d="M0 0L8-10h62v20H8z" fill="#ffe3ef" stroke="#a24a73"/>${ico(P[1],18,0,12,'#c2185b')}<text x="27" y="3.5" font-size="9" font-weight="700" font-family="Cinzel,serif" fill="#6a1f4a">${P[2]}</text></g></svg>`};
+R.book=s=>{let c=s.c,B=BKT[s.t],dk=sh(c,-.4),g=lum(c)<.6?'#ffd27a':'#5a1f3e',d=s.d,id='b'+(++U),has=k=>d.includes(k);
+return `<svg viewBox="0 0 200 260"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="${dk}"/><stop offset=".12" stop-color="${sh(c,.18)}"/><stop offset="1" stop-color="${c}"/></linearGradient></defs>${shadow}
+<rect x="150" y="26" width="18" height="198" rx="2" fill="#fff0e0"/><path d="M159 28V222" stroke="#d9bfa6" stroke-width="14" stroke-dasharray="1 3" opacity=".8"/>
+<rect x="30" y="20" width="130" height="210" rx="7" fill="url(#${id})" stroke="${dk}" stroke-width="2"/><rect x="30" y="20" width="16" height="210" rx="7" fill="${dk}" opacity=".5"/>
+${has('frame')?`<rect x="56" y="36" width="92" height="178" rx="3" fill="none" stroke="${g}" stroke-width="2"/><rect x="60" y="40" width="84" height="170" rx="2" fill="none" stroke="${g}" stroke-width="1" stroke-dasharray="3 3"/>`:''}
+${has('corners')?[[54,28,1,1],[152,28,-1,1],[54,222,1,-1],[152,222,-1,-1]].map(p=>`<path d="M${p[0]+p[2]*24} ${p[1]}H${p[0]}V${p[1]+p[3]*24}" fill="none" stroke="${g}" stroke-width="4" stroke-linecap="round"/>`).join(''):''}
+${has('stars')?[[70,52],[136,52],[102,206]].map(p=>ico('star',p[0],p[1],13,g)).join(''):''}
+${has('moons')?[[74,196],[130,196]].map(p=>ico('moon',p[0],p[1],16,g)).join(''):''}
+${has('gems')?[[64,46,'#e53935'],[142,46,'#43a047'],[64,204,'#1e88e5'],[142,204,'#d81b60']].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="${p[2]}" stroke="${g}" stroke-width="2"/><circle cx="${p[0]-2}" cy="${p[1]-2}" r="2" fill="#fff"/>`).join(''):''}
+<circle cx="102" cy="104" r="34" fill="${dk}" fill-opacity=".45" stroke="${g}" stroke-width="2.5"/>${ico(B[1],102,104,36,g)}
+<text x="102" y="172" text-anchor="middle" font-family="Cinzel,serif" font-weight="800" font-size="15" fill="${g}">${B[0]}</text>
+${has('clasp')?`<rect x="140" y="112" width="30" height="26" rx="5" fill="${g}" stroke="${dk}" stroke-width="2"/><circle cx="155" cy="125" r="4" fill="${dk}"/>`:''}</svg>`};
+R.letter=s=>{let c=s.c,tc=lum(c)<.5?'#fff3f8':'#4a1a35',d=s.d,has=k=>d.includes(k);
+return `<svg viewBox="0 0 200 260">${shadow}<g transform="rotate(-3 100 130)"><rect x="25" y="20" width="150" height="212" rx="4" fill="${c}" stroke="${sh(c,-.35)}" stroke-width="2"/><rect x="25" y="20" width="150" height="14" fill="${sh(c,-.12)}"/>
+<foreignObject x="38" y="46" width="124" height="138"><div style="font:italic 11px/1.35 'IM Fell English',Georgia,serif;color:${tc};white-space:pre-wrap;word-break:break-word;overflow:hidden;height:138px">${esc(s.t)||'<span style="opacity:.55">Write your letter below…</span>'}</div></foreignObject>
+${has('stars')?[[40,44],[160,44],[40,200],[160,200]].map(p=>ico('star',p[0],p[1],12,tc)).join(''):''}
+${has('flowers')?[[38,40],[162,40],[38,184]].map(p=>ico('flower',p[0],p[1],18,'#ff7fb7')).join(''):''}
+${has('moons')?ico('moon',162,182,16,tc):''}
+${has('ribbon')?`<rect x="25" y="188" width="150" height="14" fill="#d81b60"/><path d="M25 192H175M25 198H175" stroke="#ffd27a" stroke-width="1.5"/>`:''}
+${has('seal')?`<circle cx="100" cy="212" r="17" fill="#c2185b" stroke="#7a0f3a" stroke-width="2"/><circle cx="100" cy="212" r="11" fill="none" stroke="#ff9ec8" stroke-width="1.5"/>${ico('star',100,212,14,'#ffd0e4')}`:''}</g></svg>`};
+const LEAF={round:'M0 0C-13-6-14-26 0-32C14-26 13-6 0 0z',pointed:'M0 0C-8-10-6-24 0-42C6-24 8-10 0 0z',fern:'M0 0V-40M0-8Q-12-10-14-18Q-4-16 0-8M0-8Q12-10 14-18Q4-16 0-8M0-20Q-11-22-13-30Q-4-28 0-20M0-20Q11-22 13-30Q4-28 0-20M0-30Q-8-32-9-38Q-3-36 0-30M0-30Q8-32 9-38Q3-36 0-30'};
+function potSvg(s){let c=s.pc,id='q'+(++U),o=s.o,b,r,x='';
+if(o=='classic'){b='M64 192h72l-8 48H72z';r=[56,182,88,14,3]}
+else if(o=='bowl'){b='M52 192h96c0 30-20 48-48 48s-48-18-48-48z';r=[48,184,104,10,5]}
+else if(o=='cylinder'){b='M68 192h64v48H68z';r=[62,182,76,12,3]}
+else{b='M54 194c-10 30 4 44 22 46h48c18-2 32-16 22-46z';r=[50,184,100,12,6];x='<path d="M76 238l-5 9M124 238l5 9" stroke="#1b0f1e" stroke-width="5" stroke-linecap="round"/>'}
+let pat=s.pp=='stripes'?'<path d="M40 204H160M40 216H160M40 228H160" stroke="#fff" stroke-opacity=".4" stroke-width="5"/>':s.pp=='dots'?[[78,204],[100,204],[122,204],[89,218],[111,218],[78,232],[100,232],[122,232]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#fff" fill-opacity=".5"/>`).join(''):s.pp=='stars'?[[84,206],[116,206],[100,222]].map(p=>ico('star',p[0],p[1],11,'#fff')).join(''):'';
+return{body:`${x}<defs><clipPath id="${id}"><path d="${b}"/></clipPath></defs><path d="${b}" fill="${c}" stroke="${sh(c,-.5)}" stroke-width="2"/><g clip-path="url(#${id})">${pat}<path d="M74 196v40" stroke="#fff" stroke-opacity=".25" stroke-width="6"/></g>`,rim:`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="${r[4]}" fill="${sh(c,.15)}" stroke="${sh(c,-.5)}" stroke-width="2"/>`}}
+R.plant=s=>{let c=s.c,bc=s.bc,H={short:70,medium:105,tall:140}[s.h],cx=100,by=186,rad=Math.PI/180,P=PLP[s.p],W=[],o='',pot=potSvg(s),has=k=>s.x.includes(k),T0=s.s,cs=T0=='cactus',su=T0=='succulent',top,
+lf=(x,y,a,k)=>`<path transform="translate(${x} ${y}) rotate(${a}) scale(${k})" d="${LEAF[s.l]}" fill="${c}" stroke="${sh(c,-.35)}" stroke-width="1.2" stroke-linejoin="round"/>`,
+bl=(x,y,r)=>`<g transform="translate(${x} ${y})">${[0,1,2,3,4].map(i=>`<circle cx="${Math.sin(i*72*rad)*r*.7}" cy="${-Math.cos(i*72*rad)*r*.7}" r="${r*.55}" fill="${bc}" stroke="${sh(bc,-.3)}" stroke-width=".8"/>`).join('')}<circle r="${r*.38}" fill="#ffd27a"/></g>`;
+if(T0=='bushy')[-42,-21,0,21,42].forEach(a=>{let L=H*(1.05-Math.abs(a)/150);W.push(t=>[cx+Math.sin(a*rad)*L*t,by-Math.cos(a*rad)*L*t])});
+else if(T0=='vine'){[-1,1].forEach(d=>W.push(t=>[cx+d*H*.6*t,by-H*.5*Math.sin(Math.PI*t*.8)+H*.55*t*t]));W.push(t=>[cx,by-H*.55*t])}
+else if(cs){let h=H*.95,w=15,arm=(d,y,l,u)=>{let p=`M${cx+d*(w-2)} ${by-y}h${d*l}q${d*9} 0 ${d*9} -9v${-u}`;return `<path d="${p}" fill="none" stroke="${sh(c,-.4)}" stroke-width="15" stroke-linecap="round"/><path d="${p}" fill="none" stroke="${c}" stroke-width="11" stroke-linecap="round"/>`};
+o+=arm(-1,h*.4,14,h*.3)+arm(1,h*.55,14,h*.22)+`<rect x="${cx-w}" y="${by-h}" width="${w*2}" height="${h+4}" rx="${w}" fill="${c}" stroke="${sh(c,-.4)}" stroke-width="2"/><path d="M${cx} ${by-h+8}V${by}" stroke="${sh(c,-.25)}" stroke-width="2"/>`+[1,2,3,4].map(i=>`<path d="M${cx-6} ${by-h*i*.2}h12" stroke="#fff" stroke-opacity=".7" stroke-width="1.6" stroke-dasharray="2 3"/>`).join('');top=[cx,by-h]}
+else if(su){[-78,78,-54,54,-28,28,0].forEach((a,i)=>{let k=(.8+H/140)*(1-Math.abs(a)/230);o+=`<path transform="translate(${cx} ${by}) rotate(${a}) scale(${k})" d="${LEAF.pointed}" fill="${i>3?sh(c,.14):c}" stroke="${sh(c,-.35)}" stroke-width="1.2" stroke-linejoin="round"/>`});top=[cx,by-42*(.8+H/140)]}
+else W.push(t=>[cx+Math.sin(t*3)*(T0=='tall'?7:3),by-H*t]);
+W.forEach(f=>{let p=[0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1].map(f);o+=`<path d="M${p.map(q=>q.join(' ')).join('L')}" fill="none" stroke="${sh(c,-.5)}" stroke-width="4" stroke-linecap="round"/>`;
+[.3,.5,.7,.9,1].forEach(t=>{let a=f(t),b=f(Math.min(1,t+.02)),b2=f(Math.max(0,t-.02)),dir=Math.atan2(b[0]-b2[0],-(b[1]-b2[1]))/rad;
+if(t==1)o+=lf(a[0],a[1],dir,.9);else[-1,1].forEach(sd=>o+=lf(a[0],a[1],dir+sd*58,.85))})});
+if(T0=='flower'){let t=W[0](1);o+=`<g transform="translate(${t[0]} ${t[1]-8})">${[0,1,2,3,4,5,6,7].map(i=>`<ellipse rx="7" ry="15" cy="-14" transform="rotate(${i*45})" fill="${bc}" stroke="${sh(bc,-.3)}"/>`).join('')}<circle r="9" fill="#ffd27a" stroke="#b9791a"/></g>`}
+if(has('berries')){let pts=W.length?W.flatMap(f=>[f(.55),f(.75)]):[[80,150],[120,150],[100,122]];pts.forEach(p=>o+=`<g fill="#e3174f" stroke="#7a0f3a" stroke-width=".8"><circle cx="${p[0]+4}" cy="${p[1]}" r="3.6"/><circle cx="${p[0]-3}" cy="${p[1]+3}" r="3.6"/><circle cx="${p[0]+2}" cy="${p[1]+7}" r="3.6"/></g>`)}
+if(has('sparkles'))o+=[[46,70,12],[154,96,14],[58,134,9],[148,40,10]].map(p=>ico('star',p[0],p[1],p[2],'#ffe9a8')).join('');
+let base=(has('mushrooms')?ico('mush',62,171,22,'#ff5a8a')+ico('mush',140,174,17,'#ff9ec8'):'')+(has('crystals')?ico('crystal',48,170,26,'#c58bff')+ico('crystal',152,172,20,'#ff8fc1'):'');
+return `<svg viewBox="0 0 200 260">${shadow}${pot.body}<ellipse cx="100" cy="188" rx="42" ry="6" fill="#3b2416"/>${o}${pot.rim}${base}${P[1]?`<path d="M132 200L146 172" stroke="#c58a6a" stroke-width="3"/><circle cx="148" cy="164" r="14" fill="#ffe3ef" stroke="#a24a73" stroke-width="2"/>${ico(P[1],148,164,16,'#c2185b')}`:''}</svg>`};
+R.wand=s=>{let c=s.c,k={short:.68,medium:.85,long:1}[s.l],id='w'+(++U),d={straight:'M55 232L148 44',curvy:'M55 232C110 200 60 110 148 44',gnarled:'M55 232L82 190L68 150L112 124L98 84L148 44'}[s.s],A=`fill="none" stroke-linecap="round" stroke-linejoin="round"`;
+return `<svg viewBox="0 0 200 260"><defs><radialGradient id="${id}"><stop offset="0" stop-color="#fff0f8"/><stop offset=".4" stop-color="#ff9ec8" stop-opacity=".6"/><stop offset="1" stop-color="#ff9ec8" stop-opacity="0"/></radialGradient></defs>${shadow}
+<g transform="translate(55 232) scale(${k}) translate(-55 -232)"><path d="${d}" ${A} stroke="${sh(c,-.5)}" stroke-width="16"/><path d="${d}" ${A} stroke="${c}" stroke-width="12"/><path d="${d}" ${A} stroke="${sh(c,.3)}" stroke-width="2" stroke-dasharray="12 7 4 9" transform="translate(-2 -1)" opacity=".7"/>
+<path d="${d}" pathLength="100" ${A} stroke="${sh(c,-.3)}" stroke-width="15" stroke-dasharray="26 300"/>
+${s.h=='spiral'?`<path d="${d}" pathLength="100" ${A} stroke="${sh(c,-.6)}" stroke-width="15" stroke-dasharray="${'1.6 2.4 '.repeat(6)}0 300"/>`:''}
+${s.h=='knob'?`<circle cx="55" cy="232" r="11" fill="${sh(c,-.3)}" stroke="${sh(c,-.6)}" stroke-width="2"/><circle cx="52" cy="229" r="3" fill="${sh(c,.5)}"/>`:''}
+<circle cx="148" cy="44" r="24" fill="url(#${id})"/>${ico('star',148,44,20,'#fff0f8')}</g></svg>`};
+const yn=(a,b)=>O([[a,b],['x','']]);
+const T={
+potion:{n:'Potion',d:{p:'love',b:'round',i:[],c:null},g:[{k:'p',l:'What is it for?',o:pO(PURP)},{k:'b',l:'Bottle shape',o:Object.keys(BOT).map(v=>({v,l:BL[v],p:BOT[v][0]}))},{k:'i',l:'Ingredients (up to 6)',m:1,max:6,o:ING},{k:'c',l:'Colour (or let the ingredients mix it)',s:SW}]},
+book:{n:'Book',d:{t:'spells',c:'#8e24aa',d:['frame','stars']},g:[{k:'t',l:'What is it about?',o:pO(BKT)},{k:'d',l:'Decorations',m:1,o:O([['frame','Frame'],['corners','Gold corners'],['stars','Stars'],['moons','Moons'],['gems','Gems'],['clasp','Clasp']])},{k:'c',l:'Cover colour',s:SW}]},
+letter:{n:'Letter',d:{c:'#ffe3ef',t:'',d:['seal']},g:[{k:'c',l:'Paper colour',s:SW},{k:'d',l:'Decorations',m:1,o:O([['seal','Wax seal'],['stars','Stars'],['flowers','Flowers'],['moons','Moon'],['ribbon','Ribbon']])},{k:'t',l:'Write your letter',x:1}]},
+plant:{n:'Plant',d:{p:'love',s:'bushy',h:'medium',l:'round',c:'#43a047',bc:'#ff7fb7',x:[],o:'classic',pc:'#c8693a',pp:'plain'},g:[{k:'p',l:'What is it for?',o:pO(PLP)},{k:'s',l:'Kind of plant',o:O([['bushy','Bushy'],['tall','Tall stalk'],['flower','Flower'],['vine','Hanging vine'],['cactus','Cactus'],['succulent','Succulent']])},{k:'h',l:'Height',o:O([['short','Short'],['medium','Medium'],['tall','Tall']])},{k:'l',l:'Leaf shape',o:O([['round','Round'],['pointed','Pointed'],['fern','Fern']])},{k:'c',l:'Plant colour',s:SW},{k:'bc',l:'Flower colour (flower plant)',s:SW},{k:'x',l:'Extras',m:1,o:O([['sparkles','Sparkles'],['berries','Berries'],['mushrooms','Mushrooms'],['crystals','Crystals']])},{k:'o',l:'Pot shape',o:O([['classic','Classic'],['bowl','Bowl'],['cylinder','Cylinder'],['cauldron','Cauldron']])},{k:'pc',l:'Pot colour',s:POTC},{k:'pp',l:'Pot pattern',o:O([['plain','Plain'],['stripes','Stripes'],['dots','Dots'],['stars','Stars']])}]},
+wand:{n:'Wand',d:{c:'#8b5a2b',s:'straight',h:'plain',l:'medium'},g:[{k:'c',l:'Wood',o:WOOD.map(w=>({v:w[1],l:w[0],c:w[1]}))},{k:'s',l:'Shape',o:O([['straight','Straight'],['curvy','Curvy'],['gnarled','Gnarled']])},{k:'h',l:'Handle',o:O([['plain','Smooth'],['spiral','Wrapped'],['knob','Knobbed end']])},{k:'l',l:'Length',o:O([['short','Short'],['medium','Medium'],['long','Long']])}]}
+};
+let cur,S={},items=[];
+Object.keys(T).forEach(k=>S[k]=clone(T[k].d));
+function go(id){document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id==id));if(id=='shelf')drawShelf()}
+function draw(){$('stage').innerHTML=R[cur](S[cur])}
+const chip=o=>(o.p?`<svg class="th" viewBox="20 15 160 235"><path d="${o.p}" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/></svg>`:o.i?ci(o.i,o.c||'currentColor'):o.c?`<i style="background:${o.c}"></i>`:'')+o.l;
+function opts(){let el=$('opts'),y=el.scrollTop,s=S[cur];
+el.innerHTML=T[cur].g.map(g=>`<h4>${g.l}</h4><div class="row">`+(g.x?`<textarea maxlength="220" data-x="${g.k}" placeholder="Dear friend…">${esc(s[g.k])}</textarea>`:g.s?g.s.map(c=>`<i class="sw ${s[g.k]==c?'on':''}" data-k="${g.k}" data-v="${c}" style="background:${c}"></i>`).join(''):g.o.map(o=>`<button class="chip ${o.p?'sp':''} ${(g.m?s[g.k].includes(o.v):s[g.k]==o.v)?'on':''}" data-k="${g.k}" data-v="${o.v}">${chip(o)}</button>`).join(''))+'</div>').join('');
+el.scrollTop=y}
+$('opts').onclick=e=>{let b=e.target.closest('[data-k]');if(!b)return;let k=b.dataset.k,v=b.dataset.v,g=T[cur].g.find(x=>x.k==k);
+if(g.m){let a=S[cur][k],i=a.indexOf(v);if(i>=0)a.splice(i,1);else if(a.length<(g.max||9))a.push(v)}else S[cur][k]=v;opts();draw()};
+$('opts').oninput=e=>{if(e.target.dataset.x){S[cur][e.target.dataset.x]=e.target.value;draw()}};
+function mk(t){cur=t;$('mt').textContent='Make a '+T[t].n.toLowerCase();go('make');opts();draw()}
+$('tiles').innerHTML=Object.keys(T).map(t=>`<button class="tile" data-t="${t}">${R[t](T[t].d)}<b>${T[t].n}</b></button>`).join('');
+$('tiles').onclick=e=>{let b=e.target.closest('.tile');if(b)mk(b.dataset.t)};
+[['left:16px;top:26px',14,0],['left:30%;top:8px',10,1],['right:30%;top:22px',12,2]].forEach(p=>$('menu').insertAdjacentHTML('afterbegin',`<span class="st" style="${p[0]};animation-delay:${p[2]}s"><svg viewBox="0 0 24 24" width="${p[1]}">${IC.star('#ffd0e4')}</svg></span>`));
+function toast(m){let t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
+$('add').onclick=()=>{items.push({t:cur,s:clone(S[cur])});toast(T[cur].n+' added to your shelf');S[cur]=clone(T[cur].d);go('menu')};
+$('toMenu').onclick=$('toMenu2').onclick=()=>go('menu');
+$('toShelf').onclick=()=>go('shelf');
+function drawShelf(){$('stitle').textContent=($('nameIn').value.trim()||'Your')+' Witch Shop';
+let rows=Math.max(3,Math.ceil(items.length/3)),h='';
+for(let r=0;r<rows;r++)h+=`<div class="shr">${items.slice(r*3,r*3+3).map(i=>`<div class="it">${R[i.t](i.s)}</div>`).join('')}</div><div class="plank"></div>`;
+$('case').innerHTML=h;document.querySelectorAll('.empty').forEach(p=>p.remove());
+if(!items.length)$('case').insertAdjacentHTML('afterend','<p class="empty">The shelves are bare. Make something and add it.</p>')}
+const sizeName=()=>{$('nameIn').style.width=Math.max(2,$('nameIn').value.length+1)+'ch'};
+$('nameIn').oninput=sizeName;$('nameIn').onblur=()=>{if(!$('nameIn').value.trim())$('nameIn').value='Your';sizeName()};sizeName();
+</script></body></html>
